@@ -281,6 +281,23 @@
 }
 
 @layer utilities {
+  /* Section background variants for visual contrast */
+  .section-bg-primary {
+    @apply bg-background;
+  }
+
+  .section-bg-secondary {
+    @apply bg-muted/20;
+  }
+
+  .section-bg-tertiary {
+    @apply bg-card/30;
+  }
+
+  .section-bg-accent {
+    @apply bg-primary/5;
+  }
+
   /* Custom 3D animations */
   @keyframes float-3d {
     0%,

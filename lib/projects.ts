@@ -18,12 +18,11 @@ export const projects: Project[] = [
     tags: ["Figma", "UX", "Design Systems", "Ecommerce"],
   },
   {
-    title: "Coaching Dashboard",
-    description:
-      "Scheduling, payments, and program tracking in a clean dashboard.",
-    href: "https://www.figma.com/file/REPLACE_WITH_YOURS",
-    imageAlt: "Coaching dashboard UI",
-    image: "/projects/coaching.png",
-    tags: ["Web App", "Strategy"],
+    title: "Food Delivery App",
+    description: "Food Delivery App",
+    href: "https://www.figma.com/proto/HgN7J87N9nKRnoPtRLfUjI/Food-Order?node-id=0-1&t=Zxjnf8UVV5z1RaJn-1",
+    imageAlt: "Food Delivery App",
+    image: "/projects/food-delivery.png",
+    tags: ["Mobile App", "Strategy"],
   },
 ];
