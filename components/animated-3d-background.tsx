@@ -69,31 +69,45 @@ export function Animated3DBackground() {
   }, [isVisible]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
-      {/* Gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-background/90" />
+    <div className="absolute inset-0 overflow-hidden h-[120vh]">
+      {/* Minimalist gradient background - extended for parallax */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/98 to-background/95" />
 
-      {/* Animated gradient orbs */}
-      <div className="absolute -top-40 -left-40 w-80 h-80 bg-primary/20 rounded-full blur-3xl animate-pulse-slow" />
-      <div className="absolute top-1/2 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float-slow" />
-      <div className="absolute -bottom-40 left-1/3 w-72 h-72 bg-primary/15 rounded-full blur-3xl animate-bounce-slow" />
+      {/* Subtle animated gradient orbs for depth - positioned for parallax */}
+      <div className="absolute -top-80 -left-80 w-[600px] h-[600px] bg-primary/6 rounded-full blur-3xl animate-pulse-slow" />
+      <div className="absolute top-1/4 -right-80 w-[700px] h-[700px] bg-primary/4 rounded-full blur-3xl animate-float-slow" />
+      <div className="absolute -bottom-80 left-1/5 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl animate-bounce-slow" />
 
-      {/* Geometric grid overlay */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:50px_50px] animate-grid-move" />
+      {/* Enhanced geometric grid for parallax */}
+      <div className="absolute inset-0 opacity-3">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:100px_100px] animate-grid-move" />
       </div>
 
-      {/* 3D floating elements container */}
+      {/* Floating elements with different parallax speeds */}
       <div ref={containerRef} className="absolute inset-0" />
 
-      {/* Fitness-themed floating icons */}
-      <div className="absolute top-1/4 left-1/4 w-4 h-4 bg-primary/30 rotate-45 animate-spin-slow" />
-      <div className="absolute top-3/4 right-1/4 w-6 h-6 bg-primary/20 rounded-full animate-bounce-slow" />
-      <div className="absolute top-1/2 left-1/6 w-3 h-8 bg-primary/25 rounded-full animate-pulse-slow" />
+      {/* Layered minimalist elements for depth */}
+      <div className="absolute top-1/6 left-1/6 w-3 h-3 bg-primary/15 rounded-full animate-pulse-slow" />
+      <div className="absolute top-5/6 right-1/6 w-4 h-4 bg-primary/12 rounded-full animate-bounce-slow" />
+      <div className="absolute top-3/5 left-1/8 w-1 h-8 bg-primary/8 rounded-full animate-pulse-slow" />
 
-      {/* Design-themed elements */}
-      <div className="absolute top-1/3 right-1/3 w-8 h-8 border-2 border-primary/30 rotate-45 animate-spin-reverse" />
-      <div className="absolute bottom-1/4 left-1/2 w-6 h-6 bg-gradient-to-r from-primary/20 to-transparent rounded-full animate-float-slow" />
+      {/* Geometric shapes with enhanced visibility */}
+      <div className="absolute top-1/5 right-1/5 w-8 h-8 border border-primary/12 rotate-45 animate-spin-reverse" />
+      <div className="absolute bottom-1/4 left-3/5 w-6 h-6 bg-gradient-to-r from-primary/8 to-transparent rounded-full animate-float-slow" />
+
+      {/* Additional parallax elements */}
+      <div className="absolute top-2/5 left-4/5 w-12 h-px bg-primary/8 animate-pulse-slow" />
+      <div className="absolute bottom-2/5 right-1/4 w-px h-12 bg-primary/8 animate-pulse-slow" />
+
+      {/* Extra depth elements */}
+      <div
+        className="absolute top-1/3 left-1/2 w-2 h-2 bg-primary/20 rounded-full animate-float-slow"
+        style={{ animationDelay: "2s" }}
+      />
+      <div
+        className="absolute bottom-1/3 right-2/3 w-5 h-5 border border-primary/10 rounded-full animate-pulse-slow"
+        style={{ animationDelay: "1.5s" }}
+      />
     </div>
   );
 }

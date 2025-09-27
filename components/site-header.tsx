@@ -12,26 +12,25 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <header className="sticky top-0 z-40 border-b border-border/30 bg-background/95 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="font-serif text-xl tracking-wide"
+          className="font-sans text-lg font-semibold tracking-tight hover:text-primary transition-colors"
           aria-label="Home"
         >
-          {/* Replace with your name */}
-          AD
+          Portfolio
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-4 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               className={cn(
-                "text-sm text-foreground/80 hover:text-foreground transition-colors",
+                "text-sm font-medium text-foreground/70 hover:text-foreground transition-colors relative",
                 (pathname === l.href ||
                   (l.href !== "/" && pathname?.startsWith(l.href))) &&
-                  "text-foreground"
+                  "text-foreground after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[1px] after:bg-primary"
               )}
             >
               {l.label}
@@ -39,9 +38,9 @@ export function SiteHeader() {
           ))}
           <Link
             href="#contact"
-            className="ml-2 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+            className="ml-4 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
           >
-            talk
+            Contact
           </Link>
         </nav>
       </div>

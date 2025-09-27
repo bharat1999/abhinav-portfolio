@@ -1,31 +1,37 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
-import { Oswald } from "next/font/google"
-import { Suspense } from "react"
-import "./globals.css"
+import type React from "react";
+import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { Inter } from "next/font/google";
+import { Suspense } from "react";
+import ScrollProgressWrapper from "@/components/scroll-progress-wrapper";
+import "./globals.css";
 
-const oswald = Oswald({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-oswald",
-})
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "v0 App",
-  description: "Created with v0",
-  generator: "v0.app",
-}
+  title: "Portfolio - UI/UX Designer",
+  description: "Minimalist portfolio showcasing UI/UX design expertise",
+  generator: "Modern Portfolio",
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`antialiased dark ${GeistSans.variable} ${oswald.variable}`}>
-      <body className="font-sans">
+    <html
+      lang="en"
+      className={`antialiased dark ${GeistSans.variable} ${inter.variable}`}
+    >
+      <body className="font-sans min-h-screen">
+        <ScrollProgressWrapper />
         <Suspense fallback={null}>{children}</Suspense>
       </body>
     </html>
-  )
+  );
 }
